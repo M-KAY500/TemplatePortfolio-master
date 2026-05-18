@@ -1,0 +1,609 @@
+/* ============================================
+   DARK MODE STYLES
+   Add this entire block inside your <style> tag
+   AFTER your existing light mode CSS
+   ============================================ */
+
+/* Dark Mode Toggle Button */
+.mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 60px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  font-size: 24px;
+  color: #333;
+  transition: opacity 0.25s ease;
+}
+
+.mode-toggle:hover {
+  opacity: 0.7;
+}
+
+/* ============================================
+   DARK MODE VARIABLES
+   ============================================ */
+body.dark-mode {
+  /* Core backgrounds - inverted from light */
+  --bg-primary: hsl(0, 0%, 7%);           /* formerly white-1 */
+  --bg-secondary: hsl(240, 2%, 12%);      /* formerly white-2 */
+  --bg-tertiary: hsl(240, 2%, 13%);       /* formerly eerie-black-1 */
+  --bg-quaternary: hsl(240, 1%, 17%);     /* formerly onyx */
+
+  /* Text colors - inverted */
+  --text-primary: hsl(0, 0%, 100%);       /* formerly smoky-black */
+  --text-secondary: hsl(0, 0%, 84%);      /* formerly eerie-black-1 */
+  --text-muted: hsla(0, 0%, 84%, 0.7);    /* formerly light-gray-70 */
+
+  /* Accent - keeping the cyan/yellow gradient */
+  --accent-primary: hsl(198, 100%, 72%);
+  --accent-secondary: hsl(198, 54%, 58%);
+
+  /* Borders and separators */
+  --border-color: hsl(0, 0%, 22%);        /* formerly jet */
+
+  /* Gradients adapted for dark */
+  --bg-gradient-dark: linear-gradient(
+    to bottom right,
+    hsl(240, 1%, 25%) 3%,
+    hsl(0, 0%, 19%) 97%
+  );
+  --bg-gradient-card: 
+    linear-gradient(
+      to bottom right,
+      hsla(240, 42%, 55%, 0.251) 0%,
+      hsla(240, 2%, 11%, 0) 100%
+    ),
+    hsl(240, 2%, 13%);
+  --text-gradient-accent: linear-gradient(
+    to right,
+    hsl(198, 100%, 71%),
+    hsl(200, 100%, 60%)
+  );
+  --border-gradient-subtle: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 25%) 0%,
+    hsla(0, 0%, 25%, 0) 50%
+  );
+}
+
+/* ============================================
+   DARK MODE GLOBAL STYLES
+   ============================================ */
+body.dark-mode {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
+
+body.dark-mode ::selection {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+body.dark-mode :focus {
+  outline-color: var(--accent-primary);
+}
+
+/* ============================================
+   RED SIDEBAR (DARK MODE)
+   ============================================ */
+body.dark-mode .sidebar {
+  background: linear-gradient(
+    145deg,
+    hsl(350, 70%, 15%) 0%,
+    hsl(350, 60%, 10%) 50%,
+    hsl(340, 65%, 8%) 100%
+  );
+  border: 1px solid hsl(350, 50%, 25%);
+  box-shadow: 
+    0 8px 32px hsla(350, 80%, 20%, 0.3),
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.05);
+}
+
+body.dark-mode .sidebar-info .name {
+  color: hsl(0, 0%, 95%);
+  text-shadow: 0 2px 4px hsla(350, 80%, 10%, 0.5);
+}
+
+body.dark-mode .sidebar-info .title {
+  color: hsl(350, 80%, 75%);
+  background: hsla(350, 60%, 20%, 0.6);
+  border: 1px solid hsla(350, 50%, 35%, 0.4);
+}
+
+body.dark-mode .info_more-btn {
+  background: linear-gradient(
+    to bottom right,
+    hsl(350, 60%, 25%) 0%,
+    hsla(350, 60%, 25%, 0) 50%
+  );
+  color: hsl(350, 90%, 70%);
+  box-shadow: 0 4px 15px hsla(350, 80%, 20%, 0.4);
+}
+
+body.dark-mode .info_more-btn::before {
+  background: linear-gradient(
+    to bottom right,
+    hsla(350, 50%, 40%, 0.3) 0%,
+    hsla(350, 40%, 15%, 0) 100%
+  ),
+  hsl(350, 50%, 12%);
+}
+
+body.dark-mode .info_more-btn:hover,
+body.dark-mode .info_more-btn:focus {
+  background: linear-gradient(
+    to bottom right,
+    hsl(350, 80%, 35%) 0%,
+    hsla(350, 80%, 35%, 0) 50%
+  );
+}
+
+body.dark-mode .info_more-btn:hover::before,
+body.dark-mode .info_more-btn:focus::before {
+  background: linear-gradient(
+    135deg,
+    hsla(350, 70%, 45%, 0.3) 0%,
+    hsla(350, 60%, 20%, 0) 59.86%
+  ),
+  hsl(350, 50%, 12%);
+}
+
+/* Contact items in red sidebar */
+body.dark-mode .contact-title {
+  color: hsl(350, 60%, 65%);
+}
+
+body.dark-mode .contact-info :is(.contact-link, time, address) {
+  color: hsl(0, 0%, 80%);
+}
+
+body.dark-mode .contact-item .icon-box {
+  background: hsla(350, 60%, 25%, 0.8);
+  color: hsl(350, 90%, 70%);
+  box-shadow: 0 2px 8px hsla(350, 80%, 15%, 0.4);
+}
+
+body.dark-mode .contact-item .icon-box::before {
+  background: hsl(350, 50%, 15%);
+}
+
+body.dark-mode .social-item .social-link {
+  color: hsl(350, 60%, 70%);
+}
+
+body.dark-mode .social-item .social-link:hover {
+  color: hsl(0, 0%, 90%);
+}
+
+body.dark-mode .sidebar .separator {
+  background: linear-gradient(
+    to right,
+    hsl(350, 50%, 25%) 0%,
+    hsla(350, 50%, 25%, 0) 100%
+  );
+}
+
+/* ============================================
+   ARTICLES (DARK MODE)
+   ============================================ */
+body.dark-mode article {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 
+    -4px 8px 24px hsla(0, 0%, 0%, 0.4),
+    0 0 0 1px hsla(0, 0%, 100%, 0.03);
+}
+
+body.dark-mode .article-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .article-title::after {
+  background: var(--text-gradient-accent);
+}
+
+/* ============================================
+   ABOUT SECTION (DARK MODE)
+   ============================================ */
+body.dark-mode .about-text {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .about-text p {
+  color: var(--text-secondary);
+}
+
+body.dark-mode p a {
+  color: hsl(198, 100%, 65%);
+}
+
+body.dark-mode p a:hover {
+  color: hsl(198, 100%, 75%);
+}
+
+/* Service items */
+body.dark-mode .service-item {
+  background: linear-gradient(
+    145deg,
+    hsl(240, 3%, 18%) 0%,
+    hsl(240, 2%, 14%) 100%
+  );
+  border: 1px solid hsl(240, 2%, 22%);
+  box-shadow: 0 4px 20px hsla(0, 0%, 0%, 0.3);
+}
+
+body.dark-mode .service-item::before {
+  background: var(--bg-secondary);
+}
+
+body.dark-mode .service-item-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .service-item-text {
+  color: var(--text-muted);
+}
+
+body.dark-mode .service-icon-box {
+  background: hsla(198, 60%, 25%, 0.2);
+  color: var(--accent-primary);
+}
+
+/* Testimonials */
+body.dark-mode .testimonials-text {
+  color: var(--text-muted);
+}
+
+body.dark-mode .testimonials-item-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .content-card {
+  background: linear-gradient(
+    145deg,
+    hsl(240, 3%, 16%) 0%,
+    hsl(240, 2%, 12%) 100%
+  );
+  border: 1px solid hsl(240, 2%, 20%);
+  box-shadow: 0 8px 30px hsla(0, 0%, 0%, 0.35);
+}
+
+body.dark-mode .content-card::before {
+  background: var(--bg-secondary);
+}
+
+/* Testimonials Modal */
+body.dark-mode .testimonials-modal {
+  background: linear-gradient(
+    145deg,
+    hsl(240, 3%, 16%) 0%,
+    hsl(240, 2%, 10%) 100%
+  );
+  border: 1px solid hsl(240, 2%, 25%);
+  box-shadow: 0 25px 50px hsla(0, 0%, 0%, 0.5);
+}
+
+body.dark-mode .modal-avatar-box {
+  background: var(--bg-tertiary);
+  box-shadow: 0 4px 15px hsla(0, 0%, 0%, 0.3);
+}
+
+body.dark-mode .modal-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .modal-content time {
+  color: var(--accent-secondary);
+}
+
+body.dark-mode .modal-content p {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .modal-close-btn {
+  background: hsl(240, 2%, 20%);
+  color: var(--text-secondary);
+}
+
+body.dark-mode .modal-close-btn:hover {
+  background: hsl(0, 43%, 51%);
+  color: white;
+}
+
+body.dark-mode .overlay {
+  background: hsl(0, 0%, 2%);
+}
+
+/* Clients */
+body.dark-mode .clients-item img {
+  filter: grayscale(1) brightness(0.7);
+}
+
+body.dark-mode .clients-item img:hover {
+  filter: grayscale(0) brightness(1);
+}
+
+/* ============================================
+   RESUME SECTION (DARK MODE)
+   ============================================ */
+body.dark-mode .timeline-item-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .timeline-list span {
+  color: var(--accent-secondary);
+}
+
+body.dark-mode .timeline-text {
+  color: var(--text-muted);
+}
+
+body.dark-mode .timeline-item:not(:last-child)::before {
+  background: hsl(240, 2%, 22%);
+}
+
+body.dark-mode .timeline-item::after {
+  background: var(--text-gradient-accent);
+  box-shadow: 0 0 0 4px hsl(240, 2%, 18%);
+}
+
+/* Skills */
+body.dark-mode .skill .title-wrapper data {
+  color: var(--text-muted);
+}
+
+body.dark-mode .skill-progress-bg {
+  background: hsl(240, 2%, 18%);
+}
+
+body.dark-mode .skill-progress-fill {
+  background: var(--text-gradient-accent);
+}
+
+/* ============================================
+   DEVELOPMENT/PORTFOLIO SECTION (DARK MODE)
+   ============================================ */
+body.dark-mode .filter-select {
+  background: hsl(240, 2%, 14%);
+  color: var(--text-secondary);
+  border: 1px solid hsl(240, 2%, 22%);
+}
+
+body.dark-mode .select-list {
+  background: hsl(240, 2%, 14%);
+  border: 1px solid hsl(240, 2%, 22%);
+}
+
+body.dark-mode .select-item button {
+  background: hsl(240, 2%, 16%);
+  color: var(--text-muted);
+}
+
+body.dark-mode .select-item button:hover {
+  background: hsl(240, 2%, 22%);
+  color: var(--text-primary);
+}
+
+body.dark-mode .filter-item button {
+  color: var(--text-muted);
+}
+
+body.dark-mode .filter-item button:hover {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .filter-item button.active {
+  color: var(--accent-primary);
+}
+
+/* Project cards */
+body.dark-mode .project-item > a {
+  background: linear-gradient(
+    145deg,
+    hsl(240, 3%, 16%) 0%,
+    hsl(240, 2%, 12%) 100%
+  );
+  border: 1px solid hsl(240, 2%, 20%);
+}
+
+body.dark-mode .project-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .project-category {
+  color: var(--text-muted);
+}
+
+body.dark-mode .project-item-icon-box {
+  background: hsla(350, 60%, 20%, 0.9);
+  color: hsl(350, 90%, 70%);
+}
+
+body.dark-mode .project-img::before {
+  background: transparent;
+}
+
+body.dark-mode .project-item > a:hover .project-img::before {
+  background: hsla(0, 0%, 0%, 0.6);
+}
+
+/* ============================================
+   RESEARCH SECTION (DARK MODE)
+   ============================================ */
+body.dark-mode .research-post-item > a {
+  background: linear-gradient(
+    145deg,
+    hsl(240, 3%, 16%) 0%,
+    hsl(240, 2%, 12%) 100%
+  );
+  border: 1px solid hsl(240, 2%, 20%);
+  box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.3);
+}
+
+body.dark-mode .research-post-item > a::before {
+  background: var(--bg-secondary);
+}
+
+body.dark-mode .research-meta :is(.research-category, time) {
+  color: var(--text-muted);
+}
+
+body.dark-mode .research-meta .dot {
+  background: var(--text-muted);
+}
+
+body.dark-mode .research-item-title {
+  color: var(--text-primary);
+}
+
+body.dark-mode .research-post-item > a:hover .research-item-title {
+  color: var(--accent-primary);
+}
+
+body.dark-mode .research-text {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   CONTACT SECTION (DARK MODE)
+   ============================================ */
+body.dark-mode .mapbox {
+  border: 1px solid hsl(240, 2%, 20%);
+  box-shadow: 0 4px 20px hsla(0, 0%, 0%, 0.3);
+}
+
+body.dark-mode .form-input {
+  background: hsl(240, 2%, 14%);
+  color: var(--text-primary);
+  border: 1px solid hsl(240, 2%, 22%);
+}
+
+body.dark-mode .form-input::placeholder {
+  color: hsl(240, 2%, 40%);
+}
+
+body.dark-mode .form-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px hsla(198, 100%, 50%, 0.1);
+}
+
+body.dark-mode .form-btn {
+  background: linear-gradient(
+    145deg,
+    hsl(350, 60%, 25%) 0%,
+    hsl(350, 50%, 20%) 100%
+  );
+  color: hsl(0, 0%, 95%);
+  border: 1px solid hsl(350, 50%, 30%);
+  box-shadow: 0 4px 15px hsla(350, 80%, 20%, 0.3);
+}
+
+body.dark-mode .form-btn::before {
+  background: linear-gradient(
+    145deg,
+    hsl(350, 55%, 22%) 0%,
+    hsl(350, 45%, 18%) 100%
+  );
+}
+
+body.dark-mode .form-btn:hover {
+  background: linear-gradient(
+    145deg,
+    hsl(350, 70%, 30%) 0%,
+    hsl(350, 60%, 25%) 100%
+  );
+  box-shadow: 0 6px 20px hsla(350, 80%, 25%, 0.4);
+}
+
+body.dark-mode .form-btn:hover::before {
+  background: linear-gradient(
+    145deg,
+    hsl(350, 65%, 28%) 0%,
+    hsl(350, 55%, 22%) 100%
+  );
+}
+
+body.dark-mode .form-btn ion-icon {
+  color: hsl(350, 90%, 70%);
+}
+
+/* ============================================
+   NAVBAR (DARK MODE)
+   ============================================ */
+body.dark-mode .navbar {
+  background: hsla(350, 50%, 12%, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid hsl(350, 40%, 20%);
+  box-shadow: 
+    0 -4px 20px hsla(350, 80%, 10%, 0.3),
+    0 0 0 1px hsla(0, 0%, 100%, 0.03);
+}
+
+body.dark-mode .navbar-link {
+  color: hsl(350, 30%, 60%);
+}
+
+body.dark-mode .navbar-link:hover {
+  color: hsl(350, 50%, 75%);
+}
+
+body.dark-mode .navbar-link:focus,
+body.dark-mode .navbar-link.active {
+  color: hsl(350, 90%, 70%);
+}
+
+/* ============================================
+   SCROLLBAR (DARK MODE)
+   ============================================ */
+body.dark-mode ::-webkit-scrollbar-track {
+  background: hsl(240, 2%, 12%);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: hsl(240, 2%, 25%);
+  border: 3px solid hsl(240, 2%, 12%);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: hsl(350, 50%, 35%);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS (DARK MODE)
+   ============================================ */
+@media (min-width: 1024px) {
+  body.dark-mode .navbar {
+    background: hsla(350, 50%, 12%, 0.9);
+    border: 1px solid hsl(350, 40%, 20%);
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 1250px) {
+  body.dark-mode body::-webkit-scrollbar-track {
+    background: hsl(240, 2%, 10%);
+  }
+
+  body.dark-mode body::-webkit-scrollbar-thumb {
+    border: 5px solid hsl(240, 2%, 10%);
+    background: hsl(240, 2%, 22%);
+  }
+
+  body.dark-mode body::-webkit-scrollbar-thumb:hover {
+    background: hsl(350, 50%, 30%);
+  }
+}
+
+/* ============================================
+   TOGGLE BUTTON DARK MODE STATE
+   ============================================ */
+body.dark-mode .mode-toggle {
+  color: hsl(350, 90%, 70%);
+}
+
+body.dark-mode .mode-toggle:hover {
+  color: hsl(350, 100%, 80%);
+}
